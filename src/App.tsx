@@ -1,17 +1,17 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, useScroll, useSpring, useInView, AnimatePresence } from 'motion/react';
-import { 
-  Github, 
-  Linkedin, 
-  Mail, 
-  ExternalLink, 
-  ChevronDown, 
-  Code2, 
-  Database, 
-  Terminal, 
-  Server, 
-  Cpu, 
-  Globe, 
+import {
+  Github,
+  Linkedin,
+  Mail,
+  ExternalLink,
+  ChevronDown,
+  Code2,
+  Database,
+  Terminal,
+  Server,
+  Cpu,
+  Globe,
   Send,
   MapPin,
   Calendar,
@@ -41,12 +41,11 @@ const Navbar = () => {
     <motion.nav
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'glass py-4' : 'bg-transparent py-6'
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'glass py-4' : 'bg-transparent py-6'
+        }`}
     >
       <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-        <motion.a 
+        <motion.a
           href="#home"
           whileHover={{ scale: 1.05 }}
           className="text-2xl font-bold font-mono tracking-tighter"
@@ -55,7 +54,7 @@ const Navbar = () => {
           Azmath Ali
           <span className="text-accent">{"/>"}</span>
         </motion.a>
-        
+
         <div className="hidden md:flex gap-8">
           {navLinks.map((link) => (
             <motion.a
@@ -85,8 +84,8 @@ const Hero = () => {
   return (
     <section id="home" className="min-h-screen flex flex-col justify-center items-center relative px-6 overflow-hidden mesh-background">
       <div className="absolute inset-0 z-0 opacity-30">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse delay-1000" />
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#6B4F4F]/20 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#A98467]/20 rounded-full blur-3xl animate-pulse delay-1000" />
       </div>
 
       <div className="z-10 text-center max-w-4xl">
@@ -106,7 +105,7 @@ const Hero = () => {
           </p>
         </motion.div>
 
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.5, duration: 1 }}
@@ -165,20 +164,20 @@ const ProjectCard = ({ project, index, onOpen }: ProjectCardProps) => {
       <div className="absolute top-0 right-0 p-6 opacity-10 group-hover:opacity-20 transition-opacity">
         <Layers size={80} />
       </div>
-      
+
       <div className="relative z-10">
         <div className="flex justify-between items-start mb-6">
           <span className="text-xs font-mono text-accent uppercase tracking-widest">{project.date}</span>
           <div className="flex gap-3">
-            <motion.a 
-              whileHover={{ scale: 1.2, color: '#3b82f6' }} 
-              href="#" 
+            <motion.a
+              whileHover={{ scale: 1.2, color: '#3b82f6' }}
+              href="#"
               onClick={(e) => e.stopPropagation()}
             >
               <Github size={20} />
             </motion.a>
-            <motion.a 
-              whileHover={{ scale: 1.2, color: '#3b82f6' }} 
+            <motion.a
+              whileHover={{ scale: 1.2, color: '#3b82f6' }}
               href="#"
               onClick={(e) => e.stopPropagation()}
             >
@@ -194,12 +193,12 @@ const ProjectCard = ({ project, index, onOpen }: ProjectCardProps) => {
 
         <div className="flex flex-wrap gap-2 mb-8">
           {project.techStack.slice(0, 4).map((tech: string) => (
-            <span key={tech} className="px-3 py-1 rounded-full bg-white/5 text-[10px] font-bold uppercase tracking-wider border border-white/5">
+            <span key={tech} className="px-3 py-1 rounded-full bg-[#6B4F4F]/5 text-[10px] font-bold uppercase tracking-wider border border-[#6B4F4F]/10 text-[#6B4F4F]">
               {tech}
             </span>
           ))}
           {project.techStack.length > 4 && (
-            <span className="px-3 py-1 rounded-full bg-white/5 text-[10px] font-bold uppercase tracking-wider border border-white/5">
+            <span className="px-3 py-1 rounded-full bg-[#6B4F4F]/5 text-[10px] font-bold uppercase tracking-wider border border-[#6B4F4F]/10 text-[#6B4F4F]">
               +{project.techStack.length - 4}
             </span>
           )}
@@ -224,21 +223,21 @@ const ProjectModal = ({ project, onClose }: { project: any, onClose: () => void 
       exit={{ opacity: 0 }}
       className="fixed inset-0 z-[100] flex items-center justify-center px-6 py-12"
     >
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="absolute inset-0 bg-black/80 backdrop-blur-md" 
-        onClick={onClose} 
+        className="absolute inset-0 bg-[#FAF7F2]/80 backdrop-blur-md"
+        onClick={onClose}
       />
-      
+
       <motion.div
         initial={{ opacity: 0, scale: 0.9, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.9, y: 20 }}
         className="glass w-full max-w-4xl max-h-[80vh] overflow-y-auto rounded-[40px] p-8 md:p-12 relative z-10"
       >
-        <button 
+        <button
           onClick={onClose}
           className="absolute top-8 right-8 p-2 glass rounded-full hover:bg-accent hover:text-accent-foreground transition-all"
         >
@@ -273,26 +272,26 @@ const ProjectModal = ({ project, onClose }: { project: any, onClose: () => void 
               </h3>
               <div className="flex flex-wrap gap-2">
                 {project.techStack.map((tech: string) => (
-                  <span key={tech} className="px-3 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-bold uppercase tracking-wider">
+                  <span key={tech} className="px-3 py-1.5 rounded-xl bg-[#6B4F4F]/5 border border-[#6B4F4F]/10 text-xs font-bold uppercase tracking-wider text-[#6B4F4F]">
                     {tech}
                   </span>
                 ))}
               </div>
             </div>
 
-            <div className="pt-8 border-t border-white/5">
+            <div className="pt-8 border-t border-[#6B4F4F]/10">
               <h3 className="text-xl font-bold mb-6">Links</h3>
               <div className="flex flex-col gap-4">
-                <motion.a 
+                <motion.a
                   whileHover={{ x: 5 }}
-                  href="#" 
+                  href="#"
                   className="flex items-center gap-3 text-sm font-bold text-accent"
                 >
                   <Github size={18} /> View Source Code
                 </motion.a>
-                <motion.a 
+                <motion.a
                   whileHover={{ x: 5 }}
-                  href="#" 
+                  href="#"
                   className="flex items-center gap-3 text-sm font-bold text-accent"
                 >
                   <ExternalLink size={18} /> Live Demonstration
@@ -320,10 +319,10 @@ const Projects = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {PROJECTS.map((project, index) => (
-          <ProjectCard 
-            key={project.title} 
-            project={project} 
-            index={index} 
+          <ProjectCard
+            key={project.title}
+            project={project}
+            index={index}
             onOpen={setSelectedProject}
           />
         ))}
@@ -331,9 +330,9 @@ const Projects = () => {
 
       <AnimatePresence>
         {selectedProject && (
-          <ProjectModal 
-            project={selectedProject} 
-            onClose={() => setSelectedProject(null)} 
+          <ProjectModal
+            project={selectedProject}
+            onClose={() => setSelectedProject(null)}
           />
         )}
       </AnimatePresence>
@@ -343,7 +342,7 @@ const Projects = () => {
 
 const Experience = () => {
   return (
-    <section id="experience" className="py-32 px-6 bg-white/[0.02]">
+    <section id="experience" className="py-32 px-6 bg-[#6B4F4F]/[0.02]">
       <div className="max-w-7xl mx-auto">
         <div className="mb-20">
           <h2 className="text-5xl md:text-7xl font-bold tracking-tighter mb-6">Professional <span className="text-gradient">Journey</span></h2>
@@ -363,7 +362,7 @@ const Experience = () => {
               className="grid grid-cols-1 md:grid-cols-[1fr_3fr] gap-8 p-8 glass rounded-3xl relative overflow-hidden group"
             >
               <div className="absolute top-0 right-0 w-1 h-full bg-accent scale-y-0 group-hover:scale-y-100 transition-transform origin-top duration-500" />
-              
+
               <div>
                 <div className="flex items-center gap-2 text-accent mb-2">
                   <Calendar size={16} />
@@ -418,14 +417,14 @@ const Skills = () => {
             className="glass p-10 rounded-3xl glass-hover"
           >
             <div className="mb-8 flex justify-center">
-              {skill.category === 'Languages' && <Terminal size={48} className="text-blue-400" />}
-              {skill.category === 'Technologies' && <Cpu size={48} className="text-purple-400" />}
-              {skill.category === 'Tools' && <Globe size={48} className="text-pink-400" />}
+              {skill.category === 'Languages' && <Terminal size={48} className="text-[#6B4F4F]" />}
+              {skill.category === 'Technologies' && <Cpu size={48} className="text-[#A98467]" />}
+              {skill.category === 'Tools' && <Globe size={48} className="text-[#D6CCC2]" />}
             </div>
             <h3 className="text-2xl font-bold mb-8 text-center">{skill.category}</h3>
             <div className="flex flex-wrap justify-center gap-3">
               {skill.items.map((item) => (
-                <span key={item} className="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm font-medium hover:bg-accent hover:text-accent-foreground transition-all cursor-default">
+                <span key={item} className="px-4 py-2 rounded-xl bg-[#6B4F4F]/5 border border-[#6B4F4F]/10 text-sm font-medium hover:bg-accent hover:text-accent-foreground transition-all cursor-default text-[#6B4F4F]">
                   {item}
                 </span>
               ))}
@@ -453,9 +452,9 @@ const Contact = () => {
             </p>
 
             <div className="space-y-8">
-              <motion.a 
+              <motion.a
                 whileHover={{ x: 10 }}
-                href="mailto:azmathsoheb@gmail.com" 
+                href="mailto:azmathsoheb@gmail.com"
                 className="flex items-center gap-6 group"
               >
                 <div className="w-16 h-16 rounded-2xl glass flex items-center justify-center group-hover:bg-accent group-hover:text-accent-foreground transition-all">
@@ -467,9 +466,9 @@ const Contact = () => {
                 </div>
               </motion.a>
 
-              <motion.a 
+              <motion.a
                 whileHover={{ x: 10 }}
-                href="https://linkedin.com/in/azmath-ali" 
+                href="https://www.linkedin.com/in/azmath-ali12/"
                 target="_blank"
                 className="flex items-center gap-6 group"
               >
@@ -482,9 +481,9 @@ const Contact = () => {
                 </div>
               </motion.a>
 
-              <motion.a 
+              <motion.a
                 whileHover={{ x: 10 }}
-                href="https://github.com/Azmath-123" 
+                href="https://github.com/Azmath-123"
                 target="_blank"
                 className="flex items-center gap-6 group"
               >
@@ -509,20 +508,20 @@ const Contact = () => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <label className="text-sm font-bold uppercase tracking-widest text-muted-foreground ml-2">Name</label>
-                <input type="text" className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-accent transition-colors" placeholder="John Doe" />
+                <input type="text" className="w-full bg-white/60 backdrop-blur-md border border-[#6B4F4F]/20 rounded-2xl px-6 py-4 focus:outline-none focus:border-accent transition-colors text-foreground placeholder:text-[#6B4F4F]/50 shadow-sm" placeholder="Name" />
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-bold uppercase tracking-widest text-muted-foreground ml-2">Email</label>
-                <input type="email" className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-accent transition-colors" placeholder="john@example.com" />
+                <input type="email" className="w-full bg-white/60 backdrop-blur-md border border-[#6B4F4F]/20 rounded-2xl px-6 py-4 focus:outline-none focus:border-accent transition-colors text-foreground placeholder:text-[#6B4F4F]/50 shadow-sm" placeholder="Email" />
               </div>
             </div>
             <div className="space-y-2">
               <label className="text-sm font-bold uppercase tracking-widest text-muted-foreground ml-2">Subject</label>
-              <input type="text" className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-accent transition-colors" placeholder="Project Inquiry" />
+              <input type="text" className="w-full bg-white/60 backdrop-blur-md border border-[#6B4F4F]/20 rounded-2xl px-6 py-4 focus:outline-none focus:border-accent transition-colors text-foreground placeholder:text-[#6B4F4F]/50 shadow-sm" placeholder="Subject" />
             </div>
             <div className="space-y-2">
               <label className="text-sm font-bold uppercase tracking-widest text-muted-foreground ml-2">Message</label>
-              <textarea rows={5} className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 focus:outline-none focus:border-accent transition-colors resize-none" placeholder="Tell me about your project..."></textarea>
+              <textarea rows={5} className="w-full bg-white/60 backdrop-blur-md border border-[#6B4F4F]/20 rounded-2xl px-6 py-4 focus:outline-none focus:border-accent transition-colors resize-none text-foreground placeholder:text-[#6B4F4F]/50 shadow-sm" placeholder="Message"></textarea>
             </div>
             <motion.button
               whileHover={{ scale: 1.02 }}
@@ -540,7 +539,7 @@ const Contact = () => {
 
 const Footer = () => {
   return (
-    <footer className="py-12 px-6 border-t border-white/5">
+    <footer className="py-12 px-6 border-t border-[#6B4F4F]/10">
       <div className="max-w-7xl mx-auto flex flex-col md:row justify-between items-center gap-8">
         <p className="text-muted-foreground text-sm">
           © {new Date().getFullYear()} Mohammad Azmath Ali. Built with React, Tailwind & Motion.
@@ -601,25 +600,25 @@ const BackgroundElements = () => {
       {[...Array(20)].map((_, i) => (
         <motion.div
           key={i}
-          initial={{ 
-            x: Math.random() * window.innerWidth, 
+          initial={{
+            x: Math.random() * window.innerWidth,
             y: Math.random() * window.innerHeight,
             opacity: Math.random() * 0.3
           }}
-          animate={{ 
+          animate={{
             y: [null, Math.random() * -100, Math.random() * 100],
             rotate: [0, 360],
           }}
-          transition={{ 
-            duration: Math.random() * 10 + 10, 
-            repeat: Infinity, 
-            ease: "linear" 
+          transition={{
+            duration: Math.random() * 10 + 10,
+            repeat: Infinity,
+            ease: "linear"
           }}
           className="absolute text-accent/20"
         >
-          {i % 3 === 0 ? <Code2 size={Math.random() * 40 + 20} /> : 
-           i % 3 === 1 ? <Database size={Math.random() * 40 + 20} /> : 
-           <Terminal size={Math.random() * 40 + 20} />}
+          {i % 3 === 0 ? <Code2 size={Math.random() * 40 + 20} /> :
+            i % 3 === 1 ? <Database size={Math.random() * 40 + 20} /> :
+              <Terminal size={Math.random() * 40 + 20} />}
         </motion.div>
       ))}
     </div>
@@ -638,14 +637,14 @@ export default function App() {
     <div className="bg-background text-foreground selection:bg-accent selection:text-accent-foreground cursor-none">
       <CustomCursor />
       <BackgroundElements />
-      
+
       <motion.div
         className="fixed top-0 left-0 right-0 h-1 bg-accent z-[100] origin-left"
         style={{ scaleX }}
       />
-      
+
       <Navbar />
-      
+
       <main className="relative z-10">
         <Hero />
         <Projects />

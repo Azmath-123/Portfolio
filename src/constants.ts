@@ -4,7 +4,7 @@ export const PROJECTS: Project[] = [
   {
     title: "Bus Booking Platform",
     description: "Full-Stack Backend System | Node.js, Express, PostgreSQL",
-    date: "2024 - Present",
+    date: "Mar 2026 - Present",
     techStack: ["Node.js", "Express", "PostgreSQL", "Audit Logs", "Role-Based Access"],
     details: [
       "Designed and developed a multi-tenant bus booking platform supporting five distinct roles — Super Admin, Vendor, Operator Admin, Operator Staff, and Passenger — each with strictly isolated data access and role-scoped APIs.",
@@ -49,8 +49,8 @@ export const EXPERIENCES: Experience[] = [
   {
     role: "Backend Lead",
     company: "Invertio",
-    location: "Remote",
-    date: "Dec 2024 - Present",
+    location: "Hyderabad, Telangana",
+    date: "Dec 2025 - Present",
     description: [
       "Leading backend architecture and development for high-performance systems.",
       "Optimizing database queries and system scalability.",
